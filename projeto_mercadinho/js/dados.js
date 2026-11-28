@@ -3,6 +3,9 @@ const CHAVE_PRODUTOS = "mercadinho_produtos";
 const CHAVE_CLIENTES = "mercadinho_clientes";
 const CHAVE_MOVIMENTOS = "mercadinho_movimentos";
 const CHAVE_VENDAS = "mercadinho_vendas";
+const CHAVE_ENTRADAS = "mercadinho_entradas";
+const CHAVE_FECHAMENTOS = "mercadinho_fechamentos";
+const CHAVE_ABERTURA = "mercadinho_abertura";
 
 function lerDados(chave) {
   try {
@@ -237,4 +240,30 @@ function salvarVendas(lista) {
 
 function eHoje(iso) {
   return new Date(iso).toDateString() === new Date().toDateString();
+}
+
+/* ===== Entradas de estoque ===== */
+
+function listarEntradas() {
+  return lerDados(CHAVE_ENTRADAS);
+}
+
+function salvarEntradas(lista) {
+  salvarDados(CHAVE_ENTRADAS, lista);
+}
+
+/* ===== Caixa ===== */
+
+function listarFechamentos() {
+  return lerDados(CHAVE_FECHAMENTOS);
+}
+
+function salvarFechamentos(lista) {
+  salvarDados(CHAVE_FECHAMENTOS, lista);
+}
+
+// "2026-11-28" (no horário do computador)
+function chaveDoDia(data) {
+  const d = data || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }

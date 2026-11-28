@@ -20,30 +20,43 @@
       <div class="resumo">
         <div class="indicador">
           Vendas realizadas
-          <span class="valor">0</span>
+          <span class="valor" id="qtd-vendas">0</span>
         </div>
         <div class="indicador">
           Total vendido
-          <span class="valor">R$ 0,00</span>
+          <span class="valor" id="total-vendido">R$ 0,00</span>
         </div>
         <div class="indicador">
           Em dinheiro
-          <span class="valor">R$ 0,00</span>
+          <span class="valor" id="total-dinheiro">R$ 0,00</span>
         </div>
         <div class="indicador">
           Em Pix
-          <span class="valor">R$ 0,00</span>
+          <span class="valor" id="total-pix">R$ 0,00</span>
         </div>
         <div class="indicador">
           No cartão
-          <span class="valor">R$ 0,00</span>
+          <span class="valor" id="total-cartao">R$ 0,00</span>
+        </div>
+        <div class="indicador">
+          No fiado
+          <span class="valor" id="total-fiado">R$ 0,00</span>
+        </div>
+        <div class="indicador">
+          Fiado recebido hoje
+          <span class="valor" id="recebido-fiado">R$ 0,00</span>
         </div>
         <div class="indicador">
           Unidades que entraram no estoque
-          <span class="valor">0</span>
+          <span class="valor" id="qtd-entradas">0</span>
+        </div>
+        <div class="indicador">
+          Mercadorias compradas hoje
+          <span class="valor" id="compras-mercadoria">R$ 0,00</span>
         </div>
       </div>
-    </section>
+
+      <p class="nota">O esperado é o troco inicial, mais as vendas em dinheiro e o fiado recebido em dinheiro, menos as mercadorias pagas com dinheiro do caixa.</p>    </section>
 
     <section class="cartao" aria-labelledby="titulo-produtos">
       <h2 id="titulo-produtos">Produtos vendidos hoje</h2>
@@ -63,7 +76,7 @@
 
     <section class="cartao" aria-labelledby="titulo-fechamento">
       <h2 id="titulo-fechamento">Fechamento do caixa</h2>
-      <form action="#">
+      <form id="form-fechamento">
         <div class="linha-form">
           <div class="campo">
             <label for="abertura">Troco inicial (R$)</label>
@@ -83,10 +96,11 @@
 
         <p class="situacao" id="situacao" role="status"></p>
 
-        <p class="nota">O esperado é o troco inicial somado às vendas em dinheiro.</p>
+        <p class="nota">O esperado é o troco inicial somado às vendas em dinheiro e aos pagamentos de fiado recebidos em dinheiro.</p>
 
         <button type="submit" class="botao">Fechar caixa</button>
       </form>
+      <p id="msg-caixa" role="status"></p>
     </section>
 
     <section class="cartao" aria-labelledby="titulo-historico">
@@ -108,8 +122,12 @@
       </div>
     </section>
   </main>
+
   <footer class="rodape">
     <a href="../admin/admin.html" class="botao">Voltar</a>
   </footer>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/operacoes/caixa_diario.js"></script>
 </body>
 </html>
