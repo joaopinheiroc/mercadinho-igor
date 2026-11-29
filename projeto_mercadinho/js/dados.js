@@ -39,6 +39,23 @@ function textoParaCentavos(texto) {
   return inteiro * 100 + decimal;
 }
 
+// Permite apenas dígitos e uma única vírgula com até 2 casas decimais (ex.: "30,40")
+function ativarFiltroDecimal(campo) {
+  campo.addEventListener("input", function () {
+    const limpo = campo.value.replace(/[^\d,]/g, "");
+    const idx = limpo.indexOf(",");
+    const filtrado = idx === -1
+      ? limpo
+      : limpo.slice(0, idx + 1) + limpo.slice(idx + 1).replace(/,/g, "").slice(0, 2);
+
+    if (campo.value !== filtrado) {
+      campo.value = filtrado;
+    }
+  });
+}
+
+document.querySelectorAll('input[inputmode="decimal"]').forEach(ativarFiltroDecimal);
+
 // 450 -> "R$ 4,50"
 function formatarMoeda(centavos) {
   const sinal = centavos < 0 ? "-" : "";
