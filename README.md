@@ -412,15 +412,14 @@ Testes manuais feitos em um navegador atual. Marque com `[x]` o que foi conferid
 
 | Módulo | Responsável |
 |--------|-------------|
-| Camada de dados (`dados.js`) e login | [preencher] |
-| Produtos (cadastro, edição e lista) | [preencher] |
-| Entrada de estoque | [preencher] |
-| Clientes e conta do cliente | [preencher] |
-| Registro de venda | [preencher] |
-| Caixa diário | [preencher] |
-| Documentação, testes e validação com o beneficiado | [preencher] |
-
-O histórico de contribuições de cada integrante está nos commits do repositório.
+| Camada de dados (`dados.js`) e login | João Pinheiro Cavalcante |
+| Produtos (cadastro, edição e lista) | Davyd Pinheiro Jacinto |
+| Entrada de estoque | Davyd Pinheiro Jacinto |
+| Clientes e conta do cliente | Igor José Bastos Mota Filho |
+| Registro de venda | Vitória das Graças Silva |
+| Caixa diário | Vitória das Graças Silva |
+| Documentação e validação com o beneficiado | Igor José Bastos Mota Filho |
+| Testes | João Pinheiro Cavalcante |
 
 ## 12. Limitações e próximos passos
 
