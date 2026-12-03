@@ -2,7 +2,9 @@
 
 > Projeto da Disciplina de Desenvolvimento de Software para Web 2026.2
 > Universidade Federal do Ceará, Campus de Quixadá
-> **Etapa 01:** Diagnóstico comunitário e proposta de uma solução Web
+> **Etapa 02:** Implementação, validação e entrega da solução Web
+
+Aplicação Web para o controle de produtos, estoque, vendas, clientes de fiado e caixa diário do **Mercadinho Igor**, substituindo o caderno usado hoje. Feita com HTML, CSS e JavaScript puro, sem backend e sem dependências externas.
 
 ## Equipe
 
@@ -15,15 +17,34 @@
 
 **Professor(a):** Nator Júnior Carvalho da Costa
 
+**Repositório:** https://github.com/joaopinheiroc/mercadinho-igor
+
+---
+
+## Sumário
+
+1. [Público beneficiado](#1-público-beneficiado)
+2. [Interação realizada](#2-interação-realizada)
+3. [Problema identificado](#3-problema-identificado)
+4. [Objetivos e escopo](#4-objetivos-e-escopo)
+5. [Requisitos](#5-requisitos)
+6. [Proposta de solução](#6-proposta-de-solução)
+7. [Como os dados são guardados](#7-como-os-dados-são-guardados)
+8. [Como executar](#8-como-executar)
+9. [Roteiro de testes](#9-roteiro-de-testes)
+10. [Estrutura do repositório](#10-estrutura-do-repositório)
+11. [Organização do trabalho](#11-organização-do-trabalho)
+12. [Limitações e próximos passos](#12-limitações-e-próximos-passos)
+
 ---
 
 ## 1. Público beneficiado
 
 - **Nome do estabelecimento:** Mercadinho Igor
-- **Tipo:** Pequeno Empreendedor
+- **Tipo:** Pequeno empreendedor
 - **Localização:** Tauá-CE
-- **Responsável(is):** Igor Mota
-- **Atuação na comunidade:** Vende diversos tipos de produtos, atendendo principalmente aos vizinhos e familiares
+- **Responsável:** Igor Mota
+- **Atuação na comunidade:** vende diversos tipos de produtos, atendendo principalmente aos vizinhos e familiares
 
 ## 2. Interação realizada
 
@@ -38,39 +59,81 @@
 - Algo para fazer o caixa diário de forma mais rápida e precisa
 - Uma identidade visual para o empreendimento
 
-### 2.2 Apresentação da proposta e retorno
+### 2.2 Apresentação da proposta e retorno (Etapa 01)
 
-- **Data:** [29/10/2026]
+- **Data:** 29/10/2026
 - **O que foi apresentado:** esboços das telas e o protótipo em HTML e CSS, com a lista de funcionalidades (login, produtos, estoque, vendas, clientes, conta do cliente e caixa diário)
 - **Retorno recebido:** o Igor aprovou a organização das telas e achou o fluxo simples de usar.
 
+### 2.3 Validação da aplicação funcional (Etapa 02)
+
+- **Data:** [preencher]
+- **Formato:** [preencher: presencial, no próprio mercadinho, etc.]
+- **Participantes:** [preencher]
+- **O que foi demonstrado:** [preencher: fluxo completo, do cadastro de produto ao fechamento do caixa]
+- **Retorno recebido:** [preencher]
+- **Dificuldades observadas durante o uso:** [preencher]
+- **Sugestões e melhorias identificadas:** [preencher]
+- **Ajustes realizados depois do retorno:** [preencher]
 
 ## 3. Problema identificado
 
-- **Situação atual:** Controle feito através de um caderno
-- **Público afetado:** Donos e funcionários
-- **Dificuldades:** Perda de pedidos, pouca divulgação, falta de organização, etc.
-- **Contribuição esperada da solução:** Irá tornar o trabalho mais fácil e organizado
+- **Situação atual:** o controle é feito em um caderno.
+- **Público afetado:** donos e funcionários.
+- **Dificuldades:** perda de anotações e de pedidos, dificuldade de saber o estoque real, contas de fiado difíceis de acompanhar, fechamento do caixa demorado e sujeito a erro de conta.
+- **Contribuição esperada da solução:** tornar o trabalho mais fácil e organizado, com estoque atualizado a cada venda, contas de fiado com histórico e caixa diário calculado automaticamente.
 
-## 4. Escopo
+## 4. Objetivos e escopo
 
-### 4.1 Objetivo
+### 4.1 Objetivo geral
 
 Elevar a qualidade do trabalho de um pequeno empreendedor, fazendo com que ele cresça usando a tecnologia.
 
-### 4.2 Funcionalidades essenciais (primeira versão)
+### 4.2 Objetivos específicos
 
-- [x] Login do administrador (usuário e senha)
-- [x] Cadastro, edição e listagem de produtos, com preço e quantidade em estoque
-- [x] Entrada de produtos no estoque
-- [x] Registro de vendas, com itens, total e forma de pagamento
-- [x] Cadastro, edição e listagem de clientes
-- [x] Consulta da conta de cada cliente, com saldo devedor e histórico detalhado de compras e pagamentos
-- [x] Caixa diário, com resumo das vendas e fechamento
+- Substituir o caderno por um sistema simples, usado no celular ou no computador.
+- Manter o estoque sempre atualizado, com aviso quando um produto está acabando.
+- Registrar as vendas e acompanhar as contas dos clientes que compram no fiado.
+- Calcular o caixa do dia e permitir conferir o dinheiro da gaveta.
 
-### 4.3 Limitações da primeira versão
+### 4.3 Funcionalidades implementadas
 
-- Nesta etapa o protótipo é apenas HTML e CSS, sem interações em JavaScript.
+**Acesso**
+- [x] Login do administrador, com proteção de todas as páginas internas e botão **Sair**
+
+**Produtos**
+- [x] Cadastro de produtos (nome, categoria, preço de venda e estoque mínimo), sempre começando com estoque 0
+- [x] Edição de produtos, inclusive correção da quantidade em estoque em caso de erro
+- [x] Lista de produtos com busca por nome em tempo real e etiqueta **Estoque baixo**
+
+**Estoque**
+- [x] Entrada de estoque com quantidade, **valor pago** pela mercadoria e **forma de pagamento**
+- [x] Histórico das entradas do dia e visão do estoque atual
+
+**Vendas**
+- [x] Registro de venda com carrinho (adicionar e remover itens), total e forma de pagamento (dinheiro, Pix, cartão ou fiado)
+- [x] Baixa automática do estoque e bloqueio de venda acima do estoque disponível
+- [x] Venda no fiado ligada a um cliente cadastrado, com aviso quando o limite é ultrapassado
+- [x] Lista das vendas do dia
+
+**Clientes (somente quem compra no fiado)**
+- [x] Cadastro com validação de telefone e CPF, e limite de fiado
+- [x] Edição e lista com busca por nome, saldo devedor e situação (Em dia, Devendo ou Acima do limite)
+- [x] Conta do cliente com limite disponível, resumo do mês e histórico detalhado de compras (produtos, quantidades e preços) e pagamentos, com o saldo antes e depois de cada lançamento
+- [x] Registro de pagamentos da conta
+
+**Caixa diário**
+- [x] Resumo do dia: vendas, total por forma de pagamento, fiado, fiado recebido, mercadorias compradas e unidades que entraram no estoque
+- [x] Produtos vendidos no dia
+- [x] Fechamento do caixa, comparando o dinheiro esperado com o contado (sobra ou falta) e histórico dos fechamentos
+
+### 4.4 Decisões de projeto tomadas na Etapa 02
+
+- **Só clientes de fiado são cadastrados.** Quem paga na hora não precisa de cadastro, e a venda em dinheiro, Pix ou cartão não pede cliente.
+- **O limite de fiado é uma referência, não um bloqueio.** Se o saldo passar do limite, o sistema avisa (antes e depois da venda), mas permite vender.
+- **Toda entrada de estoque registra quanto foi pago e como.** Só o pagamento em **Dinheiro do caixa** diminui o dinheiro esperado na gaveta.
+- **O dinheiro esperado no caixa** é: troco inicial + vendas em dinheiro + fiado recebido em dinheiro − mercadorias pagas com dinheiro do caixa.
+- **A quantidade em estoque pode ser corrigida na edição do produto**, para consertar erros de contagem. Esse ajuste não conta como entrada.
 
 ## 5. Requisitos
 
@@ -78,55 +141,57 @@ Elevar a qualidade do trabalho de um pequeno empreendedor, fazendo com que ele c
 
 | ID | Descrição |
 |----|-----------|
-| RF01 | O administrador deve poder entrar no sistema com usuário e senha |
-| RF02 | O sistema deve permitir cadastrar produtos (nome, categoria, preço, estoque mínimo), todos iniciando com estoque 0 |
-| RF03 | O sistema deve permitir editar os dados de um produto |
-| RF04 | O sistema deve listar os produtos com preço e quantidade em estoque, com busca por nome |
-| RF05 | O sistema deve registrar a entrada de produtos no estoque, aumentando a quantidade e guardando o histórico |
-| RF06 | O sistema deve registrar vendas com itens, quantidades, total e forma de pagamento (dinheiro, Pix ou cartão) |
-| RF07 | O sistema deve dar baixa automática no estoque a cada venda registrada |
-| RF08 | O sistema deve permitir cadastrar clientes (nome, telefone, bairro, CPF, permissão de compra no fiado e limite) |
+| RF01 | O administrador deve poder entrar no sistema com usuário e senha, e as páginas internas só abrem com o login feito |
+| RF02 | O sistema deve permitir cadastrar produtos (nome, categoria, preço de venda e estoque mínimo), todos iniciando com estoque 0 |
+| RF03 | O sistema deve permitir editar os dados de um produto, inclusive corrigir a quantidade em estoque em caso de erro |
+| RF04 | O sistema deve listar os produtos com preço, quantidade em estoque e estoque mínimo, com busca por nome e destaque para estoque baixo |
+| RF05 | O sistema deve registrar a entrada de produtos no estoque (produto, quantidade, valor pago e forma de pagamento), aumentando a quantidade e guardando o histórico |
+| RF06 | O sistema deve registrar vendas com itens, quantidades, total e forma de pagamento (dinheiro, Pix, cartão ou fiado). A venda no fiado exige a escolha de um cliente |
+| RF07 | O sistema deve dar baixa automática no estoque a cada venda registrada e impedir a venda de quantidade maior que o estoque |
+| RF08 | O sistema deve permitir cadastrar os clientes que compram no fiado (nome, telefone, endereço ou bairro, CPF opcional e limite de fiado) |
 | RF09 | O sistema deve permitir editar os dados de um cliente |
-| RF10 | O sistema deve listar os clientes, com busca por nome |
+| RF10 | O sistema deve listar os clientes, com busca por nome, saldo devedor e situação |
 | RF11 | O sistema deve permitir escolher um cliente e consultar sua conta, com saldo devedor, limite disponível e histórico detalhado de compras (produtos, quantidades e preços) e pagamentos |
 | RF12 | O sistema deve registrar pagamentos da conta do cliente e atualizar o saldo devedor |
-| RF13 | O sistema deve exibir o resumo do dia: número de vendas, total por forma de pagamento, produtos vendidos e entradas de estoque |
-| RF14 | O sistema deve permitir o fechamento do caixa, comparando o dinheiro esperado (troco inicial mais vendas em dinheiro) com o dinheiro contado, e guardar o histórico dos fechamentos |
+| RF13 | O sistema deve exibir o resumo do dia: número de vendas, total por forma de pagamento (dinheiro, Pix, cartão e fiado), fiado recebido, produtos vendidos, mercadorias compradas e entradas de estoque |
+| RF14 | O sistema deve permitir o fechamento do caixa, comparando o dinheiro esperado (troco inicial, mais vendas e fiado recebido em dinheiro, menos mercadorias pagas com dinheiro do caixa) com o dinheiro contado, e guardar o histórico dos fechamentos |
+| RF15 | O sistema deve avisar quando o saldo devedor de um cliente ultrapassar o limite de fiado, sem impedir a venda |
 
 ### 5.2 Requisitos não funcionais
 
 | ID | Descrição |
 |----|-----------|
 | RNF01 | Interface responsiva (celular, tablet e computador) |
-| RNF02 | HTML semântico e cuidados básicos de acessibilidade (contraste, textos alternativos, rótulos nos campos, navegação por teclado) |
+| RNF02 | HTML semântico e cuidados básicos de acessibilidade (contraste, rótulos nos campos, mensagens anunciadas por leitores de tela, foco visível na navegação por teclado, situação nunca indicada só por cor) |
 | RNF03 | Identidade visual coerente com o estabelecimento, com uma única folha de estilo e paleta definida em variáveis CSS |
 | RNF04 | Interface simples para quem não é da área de tecnologia, com poucos cliques por tarefa e textos claros |
 | RNF05 | Arquivos e pastas organizados, com nomes claros |
 | RNF06 | Funcionamento nos navegadores atuais, sem necessidade de instalação |
 | RNF07 | Páginas leves, sem dependências externas |
 | RNF08 | Código versionado no GitHub |
-| RNF09 | Validação da senha no servidor e coleta mínima de dados pessoais dos clientes (previsto para a etapa 2) |
-| RNF10 | Cálculo preciso de valores em dinheiro e saldos (previsto para a etapa 2) |
+| RNF09 | Acesso à área administrativa protegido por login e coleta mínima de dados pessoais dos clientes (CPF opcional). Como não há servidor, a validação do login é feita no navegador (ver limitações) |
+| RNF10 | Cálculo preciso de valores em dinheiro e saldos, guardando todos os valores em centavos (números inteiros) |
 
 ## 6. Proposta de solução
 
 ### 6.1 Estrutura de páginas
 
-| Página | Arquivo | Finalidade |
-|--------|---------|-----------|
-| Início | `menu.html` | Login |
-| admin | `admin.html` | Página principal do site |
-| produtos | `cadastrar_produto.html` | Cadastrar produtos |
-| produtos | `editar_produto.html` | Editar produtos |
-| produtos | `listar_produtos.html` | Exibir lista de todos os produtos |
-| clientes | `cadastrar_cliente.html` | Cadastrar clientes |
-| clientes | `editar_cliente.html` | Editar clientes |
-| clientes | `listar_clientes.html` | Exibir lista de todos os clientes |
-| clientes | `contas_clientes.html` | Exibir contas de todos os clientes |
-| operacoes | `caixa_diario.html` | Fazer o caixa de forma automática |
-| operacoes | `entrada_estoque.html` | Registrar entrada de estoque |
-| operacoes | `registrar_venda.html` | Registrar venda de produto |
+| Módulo | Página | Script | Finalidade |
+|--------|--------|--------|-----------|
+| Início | `menu.html` | `js/login.js` | Login |
+| Painel | `admin/admin.html` | | Página principal, com acesso a todas as telas e botão Sair |
+| Produtos | `produtos/cadastrar_produto.html` | `js/produtos/cadastrar_produto.js` | Cadastrar produtos |
+| Produtos | `produtos/editar_produto.html` | `js/produtos/editar_produto.js` | Editar produtos |
+| Produtos | `produtos/listar_produtos.html` | `js/produtos/listar_produtos.js` | Listar e buscar produtos |
+| Clientes | `clientes/cadastrar_cliente.html` | `js/clientes/cadastrar_cliente.js` | Cadastrar clientes de fiado |
+| Clientes | `clientes/editar_cliente.html` | `js/clientes/editar_cliente.js` | Editar clientes |
+| Clientes | `clientes/listar_clientes.html` | `js/clientes/listar_clientes.js` | Listar e buscar clientes |
+| Clientes | `clientes/contas_clientes.html` | `js/clientes/contas_clientes.js` | Conta do cliente e pagamentos |
+| Operações | `operacoes/registrar_venda.html` | `js/operacoes/registrar_venda.js` | Registrar venda |
+| Operações | `operacoes/entrada_estoque.html` | `js/operacoes/entrada_estoque.js` | Registrar entrada de estoque |
+| Operações | `operacoes/caixa_diario.html` | `js/operacoes/caixa_diario.js` | Resumo do dia e fechamento do caixa |
 
+Arquivos compartilhados: `js/dados.js` (leitura e gravação dos dados, validações e formatação de valores) e `js/auth.js` (login e proteção das páginas).
 
 ### 6.2 Fluxo de navegação
 
@@ -146,6 +211,8 @@ flowchart LR
     C --> C2[Listar clientes]
     C --> C3[Contas dos clientes]
     C2 --> C4[Editar cliente]
+    C2 --> C3
+    C3 --> C4
 
     O --> O1[Registrar venda]
     O --> O2[Entrada de estoque]
@@ -185,59 +252,192 @@ flowchart LR
 
 ### 6.4 Identidade visual
 
-- **Cores:** azul (`blue`) no topo das páginas e nos botões, azul escuro (`darkblue`) em títulos e no efeito ao passar o mouse, fundo cinza claro (#F5F5F5), cartões brancos e texto em cinza escuro (#222222). Vermelho e verde aparecem apenas para indicar a situação da conta do cliente (Devendo e Em dia), sempre acompanhados de texto. O texto branco sobre o azul e o texto escuro sobre o fundo claro têm bom contraste, o que ajuda a leitura. As cores são definidas em variáveis CSS, o que permite trocar a paleta em um só lugar.
+- **Cores:** azul (`blue`) no topo das páginas e nos botões, azul escuro (`darkblue`) em títulos e no efeito ao passar o mouse, fundo cinza claro (#F5F5F5), cartões brancos e texto em cinza escuro (#222222). Vermelho e verde indicam a situação da conta do cliente e o estoque baixo, e amarelo indica avisos, sempre acompanhados de texto. As cores são definidas em variáveis CSS, o que permite trocar a paleta em um só lugar.
 - **Tipografia:** Arial, com fonte sem serifa genérica como alternativa. É uma fonte do próprio sistema, que não precisa ser baixada da internet, então as páginas ficam leves e legíveis.
 - **Logotipo/imagens:** logo do Mercadinho Igor (`logo.jpeg`), fornecida pelo proprietário, com uso autorizado para este projeto. Não foram usadas outras imagens.
 
-## 7. Protótipo
+### 6.5 Regras de negócio
 
-- **Como abrir:** baixe o repositório e abra `menu.html` no navegador.
-- **Como navegar:** na tela de login, digite qualquer usuário e senha e clique em "Entrar". O login é apenas ilustrativo nesta etapa e não valida os dados. A partir do painel do administrador, é possível acessar as telas de clientes, produtos, vendas, estoque e caixa.
-- **Demonstração online:** https://github.com/joaopinheiroc/mercadinho-igor
+- **Dinheiro em centavos.** Todos os valores são guardados como números inteiros (R$ 4,50 vira `450`) e só viram texto na hora de exibir.
+- **Estoque.** Todo produto novo começa com 0. A quantidade aumenta pelas entradas de estoque e diminui pelas vendas. Não é possível vender mais do que o estoque disponível, somando o que já está no carrinho.
+- **Preço da venda.** O preço é copiado para a venda no momento em que o item é adicionado. Mudar o preço do produto depois não altera as vendas já feitas.
+- **Fiado.** A venda no fiado exige um cliente e cria uma compra na conta dele. O **saldo devedor** é a soma das compras no fiado menos os pagamentos. O limite disponível é o limite menos o saldo.
+- **Limite.** Passar do limite gera aviso (antes e depois de finalizar a venda), mas não bloqueia.
+- **Pagamento de conta.** Não pode ser maior que o saldo devedor.
+- **Caixa.** O esperado na gaveta é: troco inicial + vendas em dinheiro + fiado recebido em dinheiro − mercadorias pagas com dinheiro do caixa. A diferença para o valor contado é mostrada como sobra ou falta.
+- **Fechamento.** Há um fechamento por dia. Se o caixa for fechado de novo no mesmo dia, o sistema pergunta se deseja substituir o anterior.
 
-## 8. Estrutura do repositório
+## 7. Como os dados são guardados
+
+Não há servidor nem banco de dados. Os dados ficam no próprio navegador, em `localStorage`:
+
+| Chave | O que guarda |
+|-------|--------------|
+| `mercadinho_produtos` | Produtos, com preço, estoque e estoque mínimo |
+| `mercadinho_clientes` | Clientes de fiado e limites |
+| `mercadinho_vendas` | Vendas, com itens e forma de pagamento |
+| `mercadinho_movimentos` | Compras no fiado e pagamentos de cada conta |
+| `mercadinho_entradas` | Entradas de estoque, com valor pago e forma de pagamento |
+| `mercadinho_fechamentos` | Fechamentos de caixa |
+| `mercadinho_abertura` | Troco inicial do dia (lembrado ao recarregar a página) |
+
+A sessão do login fica em `sessionStorage` (`mercadinho_logado`) e acaba ao fechar a aba.
+
+## 8. Como executar
+
+1. Baixe ou clone o repositório:
+   ```bash
+   git clone https://github.com/joaopinheiroc/mercadinho-igor.git
+   ```
+2. Abra a pasta `projeto_mercadinho` com um servidor local. As duas opções mais simples:
+   - **VS Code + Live Server:** clique com o botão direito em `menu.html` e escolha **Open with Live Server**.
+   - **Python:** na pasta `projeto_mercadinho`, rode `python3 -m http.server 5500` e abra `http://localhost:5500/menu.html`.
+
+   Também é possível abrir `menu.html` direto no navegador, mas alguns navegadores tratam cada arquivo local como uma origem separada e não compartilham os dados entre as páginas. Por isso o servidor local é o recomendado.
+3. Entre com as credenciais de demonstração:
+   - **Usuário:** `admin`
+   - **Senha:** `1234`
+4. Para apagar todos os dados de teste: abra o DevTools (F12), vá em **Application → Local Storage**, selecione o endereço do site e limpe, ou rode `localStorage.clear()` no Console.
+
+Os dados pertencem ao navegador e ao endereço usado (por exemplo, `localhost:5500`). Outro navegador, outro computador ou outra porta começam vazios.
+
+### Roteiro rápido de uso
+
+1. **Produtos → Cadastrar:** cadastre "Arroz 1kg" (R$ 4,50, estoque mínimo 5).
+2. **Operações → Entrada de estoque:** registre 10 unidades, informando o valor pago e a forma de pagamento.
+3. **Clientes → Cadastrar:** cadastre um cliente de fiado, com limite.
+4. **Operações → Registrar venda:** venda no dinheiro e outra no fiado para o cliente.
+5. **Clientes → Contas:** veja a compra no histórico e registre um pagamento.
+6. **Operações → Caixa diário:** confira o resumo, informe o dinheiro contado e feche o caixa.
+
+## 9. Roteiro de testes
+
+Testes manuais feitos em um navegador atual. Marque com `[x]` o que foi conferido.
+
+**Acesso**
+- [ ] Entrar com `admin` e `1234` abre o painel; senha errada mostra mensagem de erro
+- [ ] Abrir uma página interna pela URL, sem login, volta para a tela de login
+- [ ] O botão **Sair** encerra a sessão
+
+**Produtos e estoque**
+- [ ] Cadastrar produto com nome repetido ou preço inválido é recusado
+- [ ] Produto novo aparece na lista com quantidade 0 e a etiqueta **Estoque baixo**
+- [ ] A busca por nome filtra enquanto se digita
+- [ ] Editar o preço e corrigir a quantidade são salvos
+- [ ] A entrada de estoque aumenta a quantidade, aparece em **Entradas de hoje** e recusa quantidade 0 ou decimal
+
+**Vendas**
+- [ ] Adicionar o mesmo produto duas vezes soma a quantidade
+- [ ] Adicionar mais que o estoque é recusado
+- [ ] Finalizar a venda dá baixa no estoque e aparece em **Vendas de hoje**
+- [ ] O campo **Cliente** só aparece na forma de pagamento **Fiado**
+- [ ] Venda no fiado ultrapassando o limite mostra o aviso e ainda pode ser finalizada
+
+**Clientes e contas**
+- [ ] Telefone sem DDD e CPF inválido são recusados; cliente repetido é recusado
+- [ ] A lista mostra saldo devedor e situação (Em dia, Devendo ou Acima do limite)
+- [ ] A conta mostra a compra no fiado, com itens, saldo antes e saldo depois
+- [ ] Pagamento maior que o saldo é recusado; pagamento válido atualiza o saldo
+
+**Caixa**
+- [ ] O resumo do dia confere com as vendas, os pagamentos e as entradas feitos
+- [ ] O dinheiro esperado considera o troco inicial, as vendas em dinheiro, o fiado recebido em dinheiro e as compras pagas com dinheiro do caixa
+- [ ] O fechamento mostra sobra ou falta e entra em **Fechamentos anteriores**
+
+**Responsividade e acessibilidade**
+- [ ] As telas funcionam em tela de celular (largura de 360 px)
+- [ ] É possível navegar pelos formulários usando apenas o teclado (Tab e Enter)
+
+## 10. Estrutura do repositório
 
 ```
 /
-├── menu.html
-├── sistema.css
-├── logo.jpeg
-├── admin/
-|   ├── admin.html
-├── produtos/
-|   ├── cadastrar_produto.html
-|   ├── editar_produto.html
-|   ├── listar_produtos.html
-├── clientes/
-|   ├── cadastrar_cliente.html
-|   ├── contas_clientes.html
-|   ├── editar_cliente.html
-|   ├── listar_clientes.html
-├── operacoes/
-|   ├── caixa_diario.html
-|   ├── entrada_estoque.html
-|   ├── registrar_venda.html
-├── docsesbocos/
-|   ├── 01-login.png
-|   ├── 02-painal_admin.png
-|   ├── 03-listar_produtos.png
-|   ├── 04-registrar_venda.png
-|   ├── 05-caixa_diario.png
-└── README.md
+├── README.md
+├── .gitignore
+├── docs/
+│   └── esbocos/
+│       ├── 01-login.png
+│       ├── 02-painel-admin.png
+│       ├── 03-listar-produtos.png
+│       ├── 04-registrar-venda.png
+│       └── 05-caixa-diario.png
+└── projeto_mercadinho/
+    ├── menu.html
+    ├── sistema.css
+    ├── logo.jpeg
+    ├── admin/
+    │   └── admin.html
+    ├── produtos/
+    │   ├── cadastrar_produto.html
+    │   ├── editar_produto.html
+    │   └── listar_produtos.html
+    ├── clientes/
+    │   ├── cadastrar_cliente.html
+    │   ├── contas_clientes.html
+    │   ├── editar_cliente.html
+    │   └── listar_clientes.html
+    ├── operacoes/
+    │   ├── caixa_diario.html
+    │   ├── entrada_estoque.html
+    │   └── registrar_venda.html
+    └── js/
+        ├── auth.js
+        ├── dados.js
+        ├── login.js
+        ├── produtos/
+        │   ├── cadastrar_produto.js
+        │   ├── editar_produto.js
+        │   └── listar_produtos.js
+        ├── clientes/
+        │   ├── cadastrar_cliente.js
+        │   ├── contas_clientes.js
+        │   ├── editar_cliente.js
+        │   └── listar_clientes.js
+        └── operacoes/
+            ├── caixa_diario.js
+            ├── entrada_estoque.js
+            └── registrar_venda.js
 ```
 
-## 9. Organização do trabalho
+## 11. Organização do trabalho
+
+### Etapa 01
 
 | Integrante | Responsabilidades |
 |------------|-------------------|
-| Igor José Bastos Mota Filho | ✏️ Páginas de produtos e clientes, esboços e diagrama de navegação |
-| João Pinheiro Cavalcante | ✏️ Página de login, painel do administrador e CSS base (`sistema.css`) |
-| Vitória das Graças Silva | ✏️ Escuta com o beneficiado (Mercadinho Igor), logo e identidade visual, README |
-| Davyd Pinheiro Jacinto | ✏️ Página de caixa diário, esboços e diagrama de navegação |
+| Igor José Bastos Mota Filho | Páginas de produtos e clientes, esboços e diagrama de navegação |
+| João Pinheiro Cavalcante | Página de login, painel do administrador e CSS base (`sistema.css`) |
+| Vitória das Graças Silva | Escuta com o beneficiado (Mercadinho Igor), logo e identidade visual, README |
+| Davyd Pinheiro Jacinto | Página de caixa diário, esboços e diagrama de navegação |
 
-## 10. Próximos passos (Etapa 02)
+### Etapa 02
 
-- Interações com JavaScript e manipulação do DOM
-- Validação de formulários
-- Consumo de APIs, quando pertinente
-- Validação final com o público beneficiado
+| Módulo | Responsável |
+|--------|-------------|
+| Camada de dados (`dados.js`) e login | [preencher] |
+| Produtos (cadastro, edição e lista) | [preencher] |
+| Entrada de estoque | [preencher] |
+| Clientes e conta do cliente | [preencher] |
+| Registro de venda | [preencher] |
+| Caixa diário | [preencher] |
+| Documentação, testes e validação com o beneficiado | [preencher] |
+
+O histórico de contribuições de cada integrante está nos commits do repositório.
+
+## 12. Limitações e próximos passos
+
+**Limitações desta versão**
+- Os dados ficam só no navegador usado. Não há backup nem sincronização entre aparelhos, e limpar os dados do navegador apaga tudo.
+- O login é validado no próprio navegador, e a senha pode ser lida no código. Serve para a demonstração, mas não é segurança de verdade.
+- Há um único usuário administrador.
+- O carrinho da venda não é guardado: se a página for recarregada no meio de uma venda, os itens são perdidos.
+- Não há exclusão de produtos nem de clientes.
+- Não há controle de compra de mercadoria a prazo com fornecedores.
+- O fechamento do caixa usa a data do relógio do computador.
+
+**Próximos passos**
+- Backend e banco de dados, com login seguro e dados compartilhados entre aparelhos.
+- Mais de um usuário (por exemplo, funcionários com permissões diferentes).
+- Controle de contas a pagar a fornecedores.
+- Relatórios por período e lucro por produto.
+- Publicação com GitHub Pages para acesso online.
