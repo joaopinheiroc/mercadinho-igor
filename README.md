@@ -295,7 +295,7 @@ A sessão do login fica em `sessionStorage` (`mercadinho_logado`) e acaba ao fec
 3. Entre com as credenciais de demonstração:
    - **Usuário:** `admin`
    - **Senha:** `1234`
-4. Para apagar todos os dados de teste: abra o DevTools (F12), vá em **Application → Local Storage**, selecione o endereço do site e limpe, ou rode `localStorage.clear()` no Console.
+4. Para apagar todos os dados de teste: abra o DevTools (F12) e vá em **Application → Local Storage** (Chrome e Edge) ou **Storage → Local Storage** (Firefox). Selecione o endereço do site e limpe, ou rode `localStorage.clear()` na aba **Console**.
 
 Os dados pertencem ao navegador e ao endereço usado (por exemplo, `localhost:5500`). Outro navegador, outro computador ou outra porta começam vazios.
 
