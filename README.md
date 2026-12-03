@@ -67,14 +67,12 @@ Aplicação Web para o controle de produtos, estoque, vendas, clientes de fiado 
 
 ### 2.3 Validação da aplicação funcional (Etapa 02)
 
-- **Data:** [preencher]
-- **Formato:** [preencher: presencial, no próprio mercadinho, etc.]
-- **Participantes:** [preencher]
-- **O que foi demonstrado:** [preencher: fluxo completo, do cadastro de produto ao fechamento do caixa]
-- **Retorno recebido:** [preencher]
-- **Dificuldades observadas durante o uso:** [preencher]
-- **Sugestões e melhorias identificadas:** [preencher]
-- **Ajustes realizados depois do retorno:** [preencher]
+- **Data:** 02/12/2026
+- **Formato:** remoto
+- **O que foi demonstrado:** o fluxo completo da aplicação: login, cadastro de produto, entrada de estoque com valor pago, cadastro de cliente de fiado, venda em dinheiro e venda no fiado, consulta da conta do cliente com registro de pagamento e fechamento do caixa diário
+- **Retorno recebido:** Recebemos elogios por ser um sistema fácil de usar
+- **Sugestões e melhorias identificadas:** Adicionar ao caixa os pagamentos feitos nas entradas de mercadorias
+- **Ajustes realizados depois do retorno:** Adicionamos o que foi pedido pelo Igor
 
 ## 3. Problema identificado
 
@@ -414,15 +412,14 @@ Testes manuais feitos em um navegador atual. Marque com `[x]` o que foi conferid
 
 | Módulo | Responsável |
 |--------|-------------|
-| Camada de dados (`dados.js`) e login | [preencher] |
-| Produtos (cadastro, edição e lista) | [preencher] |
-| Entrada de estoque | [preencher] |
-| Clientes e conta do cliente | [preencher] |
-| Registro de venda | [preencher] |
-| Caixa diário | [preencher] |
-| Documentação, testes e validação com o beneficiado | [preencher] |
-
-O histórico de contribuições de cada integrante está nos commits do repositório.
+| Camada de dados (`dados.js`) e login | João Pinheiro Cavalcante |
+| Produtos (cadastro, edição e lista) | Davyd Pinheiro Jacinto |
+| Entrada de estoque | Davyd Pinheiro Jacinto |
+| Clientes e conta do cliente | Igor José Bastos Mota Filho |
+| Registro de venda | Vitória das Graças Silva |
+| Caixa diário | Vitória das Graças Silva |
+| Documentação e validação com o beneficiado | Igor José Bastos Mota Filho |
+| Testes | João Pinheiro Cavalcante |
 
 ## 12. Limitações e próximos passos
 
